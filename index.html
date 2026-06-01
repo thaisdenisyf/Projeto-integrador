@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano 5W2H - Tatu Marchesan</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para ícones vetorizados elegantes -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .brand-blue { background-color: #0c2340; }
+        .text-brand-blue { color: #0c2340; }
+        .border-brand-blue { border-color: #0c2340; }
+        .brand-orange { background-color: #ff6b00; }
+        .text-brand-orange { color: #ff6b00; }
+        .border-brand-orange { border-color: #ff6b00; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Cabeçalho Acadêmico e Institucional -->
+    <header class="brand-blue text-white shadow-xl relative overflow-hidden">
+        <!-- Detalhe decorativo em laranja -->
+        <div class="absolute top-0 left-0 w-full h-1.5 brand-orange"></div>
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <!-- Logotipo Simbólico Trator / Campo -->
+                <div class="p-3 bg-white/10 rounded-xl border border-white/20">
+                    <svg class="w-10 h-10 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold tracking-wider uppercase bg-orange-500 text-white px-2.5 py-0.5 rounded-full">Estudo de Caso</span>
+                        <span class="text-xs text-slate-300 font-medium">Logística & Estoque</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-1">TATU MARCHESAN</h1>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-0.5">Análise e Proposta de Melhoria no Controle de Estoque (ERP Glovia G2)</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col items-end text-center md:text-right bg-white/5 p-4 rounded-xl border border-white/10 w-full md:w-auto">
+                <span class="text-xs uppercase tracking-widest text-orange-400 font-bold">Estrutura de Gestão</span>
+                <span class="text-2xl font-black text-white tracking-wider mt-0.5">METODOLOGIA 5W2H</span>
+                <span class="text-xs text-slate-400 mt-1">Apresentação de Trabalho Acadêmico</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8 flex-grow w-full">
+        <!-- Navegação por Abas (Interatividade para Apresentação em Projetor) -->
+        <div class="mb-8 border-b border-slate-200">
+            <nav class="flex flex-wrap -mb-px gap-2" aria-label="Tabs">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-5 py-3 border-b-2 font-semibold text-sm transition-all duration-200 border-brand-orange text-brand-orange flex items-center gap-2">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vista Geral (Matriz)
+                </button>
+                <button onclick="switchTab('timeline')" id="tab-timeline" class="tab-btn px-5 py-3 border-b-2 font-semibold text-sm transition-all duration-200 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4"></i> Cronograma (When)
+                </button>
+                <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn px-5 py-3 border-b-2 font-semibold text-sm transition-all duration-200 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center gap-2">
+                    <i data-lucide="dollar-sign" class="w-4 h-4"></i> Simulador de Custos (How Much)
+                </button>
+                <button onclick="switchTab('how')" id="tab-how" class="tab-btn px-5 py-3 border-b-2 font-semibold text-sm transition-all duration-200 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 flex items-center gap-2">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i> Metodologia Passo a Passo (How)
+                </button>
+            </nav>
+        </div>
+
+        <!-- CONTEÚDO: VISTA GERAL (MATRIZ 5W2H) -->
+        <div id="content-dashboard" class="tab-content block space-y-8 animate-fade-in">
+            <!-- Introdução Rápida -->
+            <div class="bg-blue-50 border-l-4 border-brand-blue p-4 rounded-r-xl">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-lucide="info" class="text-brand-blue w-5 h-5"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm text-slate-700">
+                            <strong>Objetivo Acadêmico:</strong> Apresentar um plano tático-operacional estruturado sob a ótica da metodologia 5W2H, visando erradicar gargalos de acuracidade entre o estoque físico e sistêmico (ERP Glovia G2) na unidade de Matão/SP.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Cards do 5W2H -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- WHAT (O Quê) -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-orange bg-orange-50 px-2.5 py-1 rounded-md">WHAT</span>
+                            <div class="p-2 bg-orange-100 rounded-lg text-brand-orange">
+                                <i data-lucide="package-open" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">O QUE SERÁ FEITO?</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Implantação de um plano integrado de melhoria no controle de estoque da Tatu Marchesan. Contempla a padronização detalhada de processos, inventários rotativos recorrentes, capacitação técnica de colaboradores e desenvolvimento de painéis de KPIs de desempenho.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">Foco Principal</span>
+                        <span class="text-xs bg-brand-blue text-white px-2 py-0.5 rounded font-semibold">Acuracidade do Glovia G2</span>
+                    </div>
+                </div>
+
+                <!-- WHY (Por Quê) -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">WHY</span>
+                            <div class="p-2 bg-blue-100 rounded-lg text-blue-600">
+                                <i data-lucide="help-circle" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">POR QUE SERÁ FEITO?</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Para sanar as lacunas e divergências entre o estoque físico e os registros do sistema ERP Glovia G2. Isso mitigará falhas críticas de apontamento manual, movimentações sem rastreabilidade, desperdícios de materiais, retrabalhos, atrasos na linha de produção e elevados custos operacionais adicionais.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">Meta Estratégica</span>
+                        <span class="text-xs bg-red-600 text-white px-2 py-0.5 rounded font-semibold">Minimizar Divergências</span>
+                    </div>
+                </div>
+
+                <!-- WHERE (Onde) -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">WHERE</span>
+                            <div class="p-2 bg-emerald-100 rounded-lg text-emerald-600">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">ONDE SERÁ REALIZADO?</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Na unidade fabril principal da Tatu Marchesan localizada em Matão – SP. O foco geográfico-operacional estará concentrado nos setores de almoxarifado, áreas de produção direta, logística interna integrada e no departamento de Tecnologia da Informação (Administrador de sistemas).
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">Localização</span>
+                        <span class="text-xs bg-emerald-700 text-white px-2 py-0.5 rounded font-semibold">Fábrica Matão - SP</span>
+                    </div>
+                </div>
+
+                <!-- WHEN (Quando) -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md">WHEN</span>
+                            <div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+                                <i data-lucide="clock" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">QUANDO OCORRERÁ?</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            O projeto possui um horizonte de execução total planejado para 12 meses, segmentado em 4 fases críticas de maturidade, que vão desde o diagnóstico profundo inicial até a validação e consolidação final das melhorias propostas.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">Prazo Estimado</span>
+                        <span class="text-xs bg-purple-700 text-white px-2 py-0.5 rounded font-semibold">Cronograma de 12 Meses</span>
+                    </div>
+                </div>
+
+                <!-- WHO (Quem) -->
+                <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 border border-slate-100 overflow-hidden flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">WHO</span>
+                            <div class="p-2 bg-indigo-100 rounded-lg text-indigo-600">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">QUEM IRÁ EXECUTAR?</h3>
+                        <div class="space-y-2 text-xs text-slate-600">
+                            <p><strong>Equipe PI:</strong> Claudionor César, Gabriel Alves, Gabriel Akira, Heloah Sophia e Mariana Milena.</p>
+                            <p><strong>Interno:</strong> Gestores de Estoque/Logística, TI (Glovia G2), Supervisores e Operadores de Produção no geral.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium">Responsabilidade</span>
+                        <span class="text-xs bg-indigo-700 text-white px-2 py-0.5 rounded font-semibold">Equipe PI + Staff Interno</span>
+                    </div>
+                </div>
+
+                <!-- HOW (Como) & HOW MUCH (Quanto) resumo -->
+                <div class="bg-slate-900 text-white rounded-2xl shadow-lg border border-slate-800 p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-2.5 py-1 rounded-md">HOW & MUCH</span>
+                            <i data-lucide="bar-chart-3" class="w-6 h-6 text-amber-400"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">COMO E QUANTO CUSTARÁ?</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                            A viabilização do plano será feita através de 7 passos metodológicos integrados. O investimento financeiro total estimado flutua entre R$ 148.500 e R$ 289.300 dependendo da profundidade tecnológica adotada.
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-2 border-t border-slate-800">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">Métodos Chave:</span>
+                            <span class="text-amber-400 font-semibold">RFID, SOPs & Auditoria</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">Teto Orçamentário:</span>
+                            <span class="text-emerald-400 font-bold">R$ 289.300,00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Seção de Equipes de Apoio (WHO Expandido) -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                    <i data-lucide="users-2" class="text-brand-orange w-5 h-5"></i> 
+                    Detalhamento dos Stakeholders do Projeto
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-sm text-brand-blue mb-2 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full brand-orange inline-block"></span>
+                            Equipe de Projeto (PI)
+                        </h4>
+                        <ul class="text-xs text-slate-600 space-y-2">
+                            <li class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-slate-400"></i> Claudionor César Valverde Rodrigues da Silva</li>
+                            <li class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-slate-400"></i> Gabriel Alves da Silva</li>
+                            <li class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-slate-400"></i> Gabriel Akira Nagata</li>
+                            <li class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-slate-400"></i> Heloah Sophia da Silva</li>
+                            <li class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3 text-slate-400"></i> Mariana Milena de Araújo Gomes</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-sm text-brand-blue mb-2 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-blue-500 inline-block"></span>
+                            Stakeholders Internos
+                        </h4>
+                        <ul class="text-xs text-slate-600 space-y-2">
+                            <li class="flex items-center gap-1"><i data-lucide="briefcase" class="w-3 h-3 text-slate-400"></i> Gestores de Estoque e Logística</li>
+                            <li class="flex items-center gap-1"><i data-lucide="check-square" class="w-3 h-3 text-slate-400"></i> Supervisores de Produção</li>
+                            <li class="flex items-center gap-1"><i data-lucide="cpu" class="w-3 h-3 text-slate-400"></i> Equipe de TI (Especialistas Glovia G2)</li>
+                            <li class="flex items-center gap-1"><i data-lucide="users" class="w-3 h-3 text-slate-400"></i> Colaboradores Operacionais da Planta</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-sm text-brand-blue mb-2 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                            Apoio Externo (Recomendado)
+                        </h4>
+                        <ul class="text-xs text-slate-600 space-y-2">
+                            <li class="flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i> Consultoria Especializada em ERP de Manufatura</li>
+                            <li class="flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3 text-slate-400"></i> Assessoria Externa de Gestão de Estoques</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO: TIMELINE INTERATIVA (WHEN) -->
+        <div id="content-timeline" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                <div class="flex justify-between items-center mb-8 flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Cronograma Detalhado do Plano</h3>
+                        <p class="text-xs text-slate-500">Mapeamento em fases estruturado para 12 meses consecutivos</p>
+                    </div>
+                    <div class="flex gap-2 text-xs font-semibold">
+                        <span class="bg-slate-100 text-slate-800 px-3 py-1.5 rounded-lg border border-slate-200">1 Ano de Projeto</span>
+                        <span class="bg-orange-50 text-brand-orange px-3 py-1.5 rounded-lg border border-orange-200">Melhoria Contínua</span>
+                    </div>
+                </div>
+
+                <!-- Timeline Visual -->
+                <div class="relative border-l-2 border-slate-200 ml-4 md:ml-32 space-y-12 py-4">
+                    
+                    <!-- Fase 1 -->
+                    <div class="relative">
+                        <!-- Rótulo Esquerdo para Telas Médias/Grandes -->
+                        <div class="hidden md:block absolute -left-36 text-right w-28 top-1">
+                            <span class="text-xs font-bold text-brand-orange block uppercase tracking-wider">Meses 1-2</span>
+                            <span class="text-[10px] text-slate-400 block">Diagnóstico</span>
+                        </div>
+                        <!-- Marcador da Timeline -->
+                        <div class="absolute -left-[9px] top-1.5 bg-brand-orange w-4 h-4 rounded-full border-4 border-white shadow"></div>
+                        
+                        <div class="ml-6 bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-orange-200 transition-colors">
+                            <span class="inline-block md:hidden text-xs font-bold text-brand-orange mb-2 bg-orange-50 px-2 py-0.5 rounded">Fase 1: Meses 1 a 2</span>
+                            <h4 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                Diagnóstico Situacional e Alinhamento Técnico
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Realização do mapeamento detalhado de ponta a ponta de todo o fluxo físico-lógico de materiais e identificação cirúrgica dos principais gargalos operacionais e pontos críticos de falhas de apontamento no ERP.
+                            </p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Mapeamento de Fluxo</span>
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Análise de GAP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 2 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-36 text-right w-28 top-1">
+                            <span class="text-xs font-bold text-blue-600 block uppercase tracking-wider">Meses 3-4</span>
+                            <span class="text-[10px] text-slate-400 block">Capacitação</span>
+                        </div>
+                        <div class="absolute -left-[9px] top-1.5 bg-blue-600 w-4 h-4 rounded-full border-4 border-white shadow"></div>
+                        
+                        <div class="ml-6 bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-blue-200 transition-colors">
+                            <span class="inline-block md:hidden text-xs font-bold text-blue-600 mb-2 bg-blue-50 px-2 py-0.5 rounded">Fase 2: Meses 3 a 4</span>
+                            <h4 class="text-base font-bold text-slate-900">
+                                Padronização Operacional e Treinamentos Práticos
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Redação e implantação dos Procedimentos Operacionais Padrão (SOPs) focados no fluxo correto de entradas, movimentações internas e saídas. Realização de workshops de capacitação e reciclagem técnica para as equipes.
+                            </p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">SOPs criados</span>
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Capacitação de Staff</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 3 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-36 text-right w-28 top-1">
+                            <span class="text-xs font-bold text-emerald-600 block uppercase tracking-wider">Meses 5-8</span>
+                            <span class="text-[10px] text-slate-400 block">Execução</span>
+                        </div>
+                        <div class="absolute -left-[9px] top-1.5 bg-emerald-600 w-4 h-4 rounded-full border-4 border-white shadow"></div>
+                        
+                        <div class="ml-6 bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-emerald-200 transition-colors">
+                            <span class="inline-block md:hidden text-xs font-bold text-emerald-600 mb-2 bg-emerald-50 px-2 py-0.5 rounded">Fase 3: Meses 5 a 8</span>
+                            <h4 class="text-base font-bold text-slate-900">
+                                Implantação de Contagem Cíclica e Monitoramento
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Ativação dos inventários rotativos contínuos por amostragem baseados na classificação de importância (família de itens/curva ABC). Início do acompanhamento contínuo dos indicadores logísticos em tempo de ressuprimento.
+                            </p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Inventário Rotativo</span>
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Indicador ERI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 4 -->
+                    <div class="relative">
+                        <div class="hidden md:block absolute -left-36 text-right w-28 top-1">
+                            <span class="text-xs font-bold text-purple-600 block uppercase tracking-wider">Meses 9-12</span>
+                            <span class="text-[10px] text-slate-400 block">Validação</span>
+                        </div>
+                        <div class="absolute -left-[9px] top-1.5 bg-purple-600 w-4 h-4 rounded-full border-4 border-white shadow"></div>
+                        
+                        <div class="ml-6 bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-purple-200 transition-colors">
+                            <span class="inline-block md:hidden text-xs font-bold text-purple-600 mb-2 bg-purple-50 px-2 py-0.5 rounded">Fase 4: Meses 9 a 12</span>
+                            <h4 class="text-base font-bold text-slate-900">
+                                Auditorias, Avaliação e Consolidação dos Resultados
+                            </h4>
+                            <p class="text-sm text-slate-600 mt-2">
+                                Revisões profundas mensais, aplicação de auditorias de processo contínuas, implementação de refinamentos pontuais e consolidação de toda a maturidade do sistema de inventário para assegurar sua perenidade a longo prazo.
+                            </p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Auditorias Mensais</span>
+                                <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-medium">Ajustes Finos</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO: SIMULADOR DE ORÇAMENTO (HOW MUCH) -->
+        <div id="content-budget" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Simulador de Viabilidade Econômica</h3>
+                        <p class="text-xs text-slate-500">Utilize os controles abaixo para simular diferentes cenários orçamentários para o projeto</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl flex items-center gap-3">
+                        <div class="p-1.5 bg-amber-100 rounded-lg text-brand-orange">
+                            <i data-lucide="scale" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs text-slate-700">A variação se deve ao nível de customização do ERP e abrangência do RFID.</span>
+                    </div>
+                </div>
+
+                <!-- Grid de Controles Interativos -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Painel de Sliders -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Categoria 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                    1. Consultoria e Diagnóstico Inicial
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-1-txt">R$ 25.000</span>
+                            </div>
+                            <input type="range" min="25000" max="40000" step="1000" value="25000" id="input-cat1" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 25.000</span>
+                                <span>Máx: R$ 40.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Categoria 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                    2. Treinamento de Colaboradores
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-2-txt">R$ 15.000</span>
+                            </div>
+                            <input type="range" min="15000" max="25000" step="500" value="15000" id="input-cat2" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 15.000</span>
+                                <span>Máx: R$ 25.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Categoria 3 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                                    3. Padronização de Processos (SOPs)
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-3-txt">R$ 8.000</span>
+                            </div>
+                            <input type="range" min="8000" max="15000" step="500" value="8000" id="input-cat3" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 8.000</span>
+                                <span>Máx: R$ 15.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Categoria 4 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    4. Customização do ERP Glovia G2
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-4-txt">R$ 40.000</span>
+                            </div>
+                            <input type="range" min="40000" max="80000" step="5000" value="40000" id="input-cat4" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 40.000</span>
+                                <span>Máx: R$ 80.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Categoria 5 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                                    5. Tecnologia (Código de Barras/RFID)
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-5-txt">R$ 30.000</span>
+                            </div>
+                            <input type="range" min="30000" max="60000" step="2000" value="30000" id="input-cat5" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 30.000</span>
+                                <span>Máx: R$ 60.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Categoria 6 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                                    6. Auditoria Técnica e Acompanhamento
+                                </label>
+                                <span class="text-xs font-bold text-slate-900" id="val-6-txt">R$ 10.500</span>
+                            </div>
+                            <input type="range" min="10500" max="19300" step="200" value="10500" id="input-cat6" oninput="updateBudget()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Mín: R$ 10.500</span>
+                                <span>Máx: R$ 19.300</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Card Informativo de Resumo de Custos -->
+                    <div class="lg:col-span-5 flex flex-col justify-between">
+                        <div class="brand-blue text-white rounded-2xl p-6 shadow-xl border border-slate-800 space-y-6">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400">RESULTADO DA SIMULAÇÃO</h4>
+                                <div class="mt-2 flex items-baseline gap-2">
+                                    <span class="text-4xl font-extrabold text-white" id="total-val">R$ 148.500</span>
+                                    <span class="text-xs text-slate-400">estimado</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">Calculado dinamicamente com base nas decisões de implementação</p>
+                            </div>
+
+                            <!-- Barra de Progresso Visual de Investimento -->
+                            <div>
+                                <div class="flex justify-between text-[10px] text-slate-300 mb-1">
+                                    <span>Conservador (Mínimo)</span>
+                                    <span>Arrojado (Máximo)</span>
+                                </div>
+                                <div class="w-full bg-white/10 rounded-full h-3 overflow-hidden">
+                                    <div class="brand-orange h-full rounded-full transition-all duration-300" id="budget-progress" style="width: 0%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Cenários de Decisão Recomendados para Apresentação -->
+                            <div class="space-y-3 pt-4 border-t border-white/10 text-xs">
+                                <span class="font-bold text-orange-400 block uppercase tracking-wide">Direcionamento de Escolha:</span>
+                                
+                                <button onclick="setScenario('min')" class="w-full text-left bg-white/5 hover:bg-white/10 p-2.5 rounded-lg border border-white/10 flex justify-between items-center transition-all">
+                                    <div>
+                                        <p class="font-semibold text-slate-200">Cenário Conservador</p>
+                                        <p class="text-[10px] text-slate-400">Código de barras padrão + suporte básico</p>
+                                    </div>
+                                    <span class="text-slate-300 font-bold text-[11px]">R$ 148.500</span>
+                                </button>
+
+                                <button onclick="setScenario('max')" class="w-full text-left bg-white/5 hover:bg-white/10 p-2.5 rounded-lg border border-white/10 flex justify-between items-center transition-all">
+                                    <div>
+                                        <p class="font-semibold text-slate-200">Cenário Avançado</p>
+                                        <p class="text-[10px] text-slate-400">Implantação RFID + consultoria premium</p>
+                                    </div>
+                                    <span class="text-slate-300 font-bold text-[11px]">R$ 289.300</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Nota explicativa -->
+                        <div class="mt-4 p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                            <p class="text-[11px] text-slate-500 leading-relaxed">
+                                * Nota de Viabilidade: O investimento se justifica na redução de prejuízos operacionais e ganho de acuracidade no planejamento produtivo anual da Tatu Marchesan.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO: COMO SERÁ FEITO (HOW) -->
+        <div id="content-how" class="tab-content hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-slate-100">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-slate-900">Plano de Ação Metodológico</h3>
+                    <p class="text-xs text-slate-500">As 7 etapas estratégicas sequenciais para a implantação eficiente do projeto</p>
+                </div>
+
+                <!-- Grid de Etapas Interativas / Checklist -->
+                <div class="space-y-4">
+                    
+                    <!-- Etapa 1 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            1
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Diagnóstico Inicial Profundo</h4>
+                                <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full font-bold uppercase">Mapeamento</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Mapeamento rigoroso e redesenho visual de todo o fluxo físico-lógico de matérias-primas e insumos. Identificação rápida de perdas por movimentação e gargalos de processamento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            2
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Padronização de Processos (SOPs)</h4>
+                                <span class="text-[10px] bg-orange-100 text-brand-orange px-2 py-0.5 rounded-full font-bold uppercase">Normatização</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Desenvolvimento técnico de Procedimentos Operacionais Padrão (SOPs) focados para cada ação de entrada de itens de compras, transferências de setores e baixas de consumos na linha produtiva.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            3
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Treinamento e Engajamento de Equipe</h4>
+                                <span class="text-[10px] bg-purple-100 text-purple-800 px-2 py-0.5 rounded-full font-bold uppercase">Capacitação</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Treinamento prático de imersão de todos os operadores envolvidos, com ênfase no preenchimento preciso das movimentações de estoque em tempo real para eliminação de erros humanos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 4 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            4
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Inventário Rotativo Recorrente</h4>
+                                <span class="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-bold uppercase">Controle Diário</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Transição planejada do ultrapassado sistema de inventário geral anual para o modelo dinâmico de contagens cíclicas constantes, baseadas prioritariamente nas curvas ABC de giro de estoque.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 5 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            5
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Monitoramento Ativo de KPIs de Performance</h4>
+                                <span class="text-[10px] bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-full font-bold uppercase">Métricas</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Implantação ágil de métricas gerenciais visando o acompanhamento do Índice de Acuracidade de Estoque (ERI), taxa líquida de divergência material e tempos de espera de reposição.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 6 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            6
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Adoção de Tecnologia de Identificação Automática</h4>
+                                <span class="text-[10px] bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded-full font-bold uppercase">Inovação</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Implementação de sistemas de identificação ágeis, avaliando migração técnica para leituras por RFID em áreas estratégicas ou otimizando a captação por código de barras de leitura em tempo real.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 7 -->
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 hover:bg-slate-100 transition-colors rounded-xl border border-slate-100">
+                        <div class="p-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-extrabold flex-shrink-0 w-8 h-8 flex items-center justify-center">
+                            7
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-bold text-slate-900 text-sm">Auditoria Mensal e Governança</h4>
+                                <span class="text-[10px] bg-pink-100 text-pink-800 px-2 py-0.5 rounded-full font-bold uppercase">Governança</span>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                                Governança robusta baseada em auditorias programadas e reuniões executivas mensais com as equipes para mitigação imediata de distorções técnicas detectadas no período.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé Corporativo e Informações da Faculdade -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+            <div class="flex items-center gap-1.5 justify-center md:justify-start">
+                <span class="w-2 h-2 rounded-full brand-orange animate-pulse"></span>
+                <span>Inovação e Qualidade no Campo desde 1946 — Tatu Marchesan</span>
+            </div>
+            <p>Trabalho Desenvolvido pela Equipe PI para Apresentação Acadêmica</p>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade e Atualização de Cálculos -->
+    <script>
+        // Inicializa os ícones do Lucide
+        lucide.createIcons();
+
+        // Controle de Abas Dinâmicas
+        function switchTab(tabName) {
+            // Oculta todas as telas
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+
+            // Remove estilos de ativos em todas as abas
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-brand-orange', 'text-brand-orange');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            // Exibe a aba ativa
+            const activeTab = document.getElementById(`content-${tabName}`);
+            activeTab.classList.remove('hidden');
+            activeTab.classList.add('block');
+
+            // Adiciona classe ativo à aba clicada
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-brand-orange', 'text-brand-orange');
+        }
+
+        // Atualização Dinâmica de Orçamento do Simulador
+        function updateBudget() {
+            // Valores dos Sliders
+            const cat1 = parseInt(document.getElementById('input-cat1').value);
+            const cat2 = parseInt(document.getElementById('input-cat2').value);
+            const cat3 = parseInt(document.getElementById('input-cat3').value);
+            const cat4 = parseInt(document.getElementById('input-cat4').value);
+            const cat5 = parseInt(document.getElementById('input-cat5').value);
+            const cat6 = parseInt(document.getElementById('input-cat6').value);
+
+            // Atualiza os textos ao lado das labels
+            document.getElementById('val-1-txt').innerText = formatCurrency(cat1);
+            document.getElementById('val-2-txt').innerText = formatCurrency(cat2);
+            document.getElementById('val-3-txt').innerText = formatCurrency(cat3);
+            document.getElementById('val-4-txt').innerText = formatCurrency(cat4);
+            document.getElementById('val-5-txt').innerText = formatCurrency(cat5);
+            document.getElementById('val-6-txt').innerText = formatCurrency(cat6);
+
+            // Calcula o total geral
+            const total = cat1 + cat2 + cat3 + cat4 + cat5 + cat6;
+            document.getElementById('total-val').innerText = formatCurrency(total);
+
+            // Atualiza a barra de progresso em relação aos limites (Min: R$ 148.500, Max: R$ 289.300)
+            const minBudget = 148500;
+            const maxBudget = 289300;
+            const percentage = ((total - minBudget) / (maxBudget - minBudget)) * 100;
+            document.getElementById('budget-progress').style.width = `${Math.min(Math.max(percentage, 0), 100)}%`;
+        }
+
+        // Define cenários pré-configurados rápidos
+        function setScenario(type) {
+            if (type === 'min') {
+                document.getElementById('input-cat1').value = 25000;
+                document.getElementById('input-cat2').value = 15000;
+                document.getElementById('input-cat3').value = 8000;
+                document.getElementById('input-cat4').value = 40000;
+                document.getElementById('input-cat5').value = 30000;
+                document.getElementById('input-cat6').value = 10500;
+            } else if (type === 'max') {
+                document.getElementById('input-cat1').value = 40000;
+                document.getElementById('input-cat2').value = 25000;
+                document.getElementById('input-cat3').value = 15000;
+                document.getElementById('input-cat4').value = 80000;
+                document.getElementById('input-cat5').value = 60000;
+                document.getElementById('input-cat6').value = 19300;
+            }
+            updateBudget();
+        }
+
+        // Helper simples para formatar moeda brasileira
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        // Inicia com valor padrão atualizado ao carregar a página
+        window.onload = function() {
+            updateBudget();
+        }
+    </script>
+</body>
+</html>
